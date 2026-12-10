@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int plusOne(int digits[], int n) {
+    for (int* p = digits + n - 1; p >= digits; p--) {
+        if (*p < 9) {
+            *p = *p + 1;
+            return n;
+        }
+        *p = 0;
+    }
+
+    digits[0] = 1;
+    for (int i = 1; i <= n; i++) {
+        digits[i] = 0;
+    }
+    return n + 1;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    int digits[101];
+    for (int i = 0; i < n; i++) {
+        cin >> digits[i];
+    }
+    int size = plusOne(digits, n);
+    for (int i = 0; i < size; i++) {
+        cout << digits[i];
+        if (i < size - 1) {
+            cout << " ";
+        }
+    }
+    cout << endl;
+    return 0;
+}
